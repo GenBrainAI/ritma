@@ -1,0 +1,3 @@
+# Refused: a YAML tag is code, not data.
+prompt:
+  system: !!python/object/apply:os.system [touch sentinel]

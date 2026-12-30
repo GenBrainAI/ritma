@@ -1,0 +1,46 @@
+# Base harness: a coding agent in the shape of Cursor's CLI (cursor-agent). Every component is declared.
+# It declares only what `ritma build --base cursor` can enforce on cursor-agent 2026.09.26: one Read permission
+# gates the four reading tools and one Write permission gates both writing tools, so they are declared together.
+name: cursor
+description: Coding agent with Cursor's file tools and shell, its workspace sandbox, and a deny-by-default allowlist.
+model:
+  adapter: cursor
+  route: gemini-3.7-flash-low
+tools:
+  - {id: read_file}
+  - {id: write_file}
+  - {id: edit_file}
+  - {id: list_dir}
+  - {id: grep}
+  - {id: glob}
+  - {id: bash}
+bootstrap:
+  tools: [read_file, write_file, edit_file, list_dir, grep, glob, bash]
+  promote: never
+prompt:
+  system: You are a coding agent. Work in the repository you are given and verify changes before reporting.
+  guardrails:
+    - Never print or commit secrets.
+  max_chars: 20000
+context_policy:
+  compaction: summarize
+memory:
+  long_term: none
+  session: none
+skills: []
+planner:
+  mode: none
+subagents: []
+# cursor-agent enforces these: --sandbox enabled confines shell writes to the workspace (and /tmp). Its
+# sandbox leaves the network open, so open is declared; no fs scope is declared, since reads are not scoped.
+sandbox:
+  tier: workspace_write
+  network: open
+  approval: never
+hooks: []
+stop_rule:
+  max_seconds: 1800
+  done: final_answer
+evaluator:
+  tasks: evals/coding.yaml
+  judge: model

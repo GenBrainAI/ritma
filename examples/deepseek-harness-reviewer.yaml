@@ -1,0 +1,12 @@
+# A patch on the deepseek-harness base: a review prompt and a tighter step budget.
+# Validate/resolve this manifest; build it with --base deepseek-harness.
+name: deepseek-reviewer
+base: deepseek-harness
+prompt:
+  system: Review the change you are given and list each defect with its file and line.
+  guardrails:
+    - Never print or commit secrets.
+  max_chars: 4000
+stop_rule:
+  max_steps: 20
+  done: final_answer

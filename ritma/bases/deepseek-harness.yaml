@@ -1,0 +1,48 @@
+# Base harness: DeepSeek's own agent loop (deepseek-ai/deepseek-harness, MIT), pinned in registry.yaml.
+# Registered as data only: it resolves and validates, but no build target runs it yet. Its reviewed
+# target, install and sandbox come with its integration, after a security review. Every component is
+# declared, and conservatively: no tools, read-only, approval for all. Network is `open` because nothing
+# enforces a network limit yet: declaring one would be a promise the target refuses.
+name: deepseek-harness
+description: DeepSeek's headless agent loop, one task per run; tools and writes come with its reviewed build target.
+model:
+  adapter: deepseek
+  route: deepseek-flash  # upstream default at the pin (agent-default-model)
+  effort: medium
+  budget: {max_tokens: 200000}
+tools: []
+bootstrap:
+  tools: []
+  promote: never
+prompt:
+  system: You are a coding agent. Answer the task you are given and say what you could not verify.
+  guardrails:
+    - Never print or commit secrets.
+  max_chars: 20000
+context_policy:
+  compaction: none
+  prune: none
+memory:
+  long_term: none
+  session: local
+  retrieval: none
+skills: []
+planner:
+  mode: none
+subagents: []
+sandbox:
+  tier: read_only
+  fs:
+    read: ["."]
+    write: []
+  network: open
+  approval: always
+hooks:
+  - {on: post_tool, tool: "*", action: log}
+stop_rule:
+  max_steps: 50
+  max_seconds: 1800
+  done: final_answer
+evaluator:
+  tasks: evals/coding.yaml
+  judge: model

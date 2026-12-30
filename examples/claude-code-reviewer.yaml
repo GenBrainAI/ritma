@@ -1,0 +1,29 @@
+# A patch on the claude-code base: a read-only reviewer.
+# Components not declared here (bootstrap, context_policy, memory, subagents, stop_rule,
+# evaluator) are inherited from claude-code unchanged.
+name: reviewer
+base: claude-code
+description: Reviews a change without editing it.
+prompt:
+  system: You review code changes. Report correctness bugs with file and line; do not edit files.
+  guardrails:
+    - Never print or commit secrets.
+  max_chars: 8000
+tools:
+  - {id: read_file}
+  - {id: list_dir}
+  - {id: grep}
+  - {id: glob, guidance: Find files by name before reading them.}
+  - {mcp: github}
+skills: [code-review]
+planner:
+  mode: plan_mode
+sandbox:
+  tier: read_only
+  fs:
+    read: ["."]
+  network: none
+  approval: never
+hooks:
+  - {on: pre_tool, tool: write_file, action: deny, reason: A reviewer does not edit.}
+  - {on: pre_tool, tool: edit_file, action: deny, reason: A reviewer does not edit.}

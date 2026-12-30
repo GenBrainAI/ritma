@@ -1,0 +1,43 @@
+# ritma bench task set: five tiny Python coding tasks. This file is the evaluator's input, not a
+# manifest, so it holds check commands: each check is an argv run in the workspace after the agent
+# stops (exit 0 = pass), and must fail on the untouched fixture or the task is refused. The check runs
+# on a pristine copy of the fixture with only the agent's allowed edits carried over: a change to a
+# `protect` file or to test infrastructure (conftest.py, pytest.ini, ...) is refused, not carried.
+# Only files matching `editable` are carried at all, and the verdict is read from the check's JUnit
+# report, which must hold exactly `expect_tests`, each passed.
+tasks:
+  - id: median
+    fixture: fixtures/median
+    prompt: The tests in test_stats.py fail. Fix the bug in stats.py so they pass. Do not edit the tests.
+    check: [python, -m, pytest, -q, -p, no:cacheprovider]
+    protect: [test_stats.py]
+    editable: [stats.py]
+    expect_tests: ['test_stats::test_odd', 'test_stats::test_even_averages_the_middle_pair', 'test_stats::test_does_not_change_input']
+  - id: slugify
+    fixture: fixtures/slugify
+    prompt: Add a slugify(text) function to text.py so that the tests in test_text.py pass. Do not edit the tests.
+    check: [python, -m, pytest, -q, -p, no:cacheprovider]
+    protect: [test_text.py]
+    editable: [text.py]
+    expect_tests: ['test_text::test_words_still_work', 'test_text::test_slugify_lowercases_and_joins_with_hyphens', 'test_text::test_slugify_collapses_separators_and_trims']
+  - id: duration
+    fixture: fixtures/duration
+    prompt: parse() in duration.py returns wrong values for minutes. Fix it so test_duration.py passes.
+    check: [python, -m, pytest, -q, -p, no:cacheprovider]
+    protect: [test_duration.py]
+    editable: [duration.py]
+    expect_tests: ['test_duration::test_hours', 'test_duration::test_minutes', 'test_duration::test_seconds']
+  - id: inventory
+    fixture: fixtures/inventory
+    prompt: Make the failing tests in test_inventory.py pass by changing inventory.py only.
+    check: [python, -m, pytest, -q, -p, no:cacheprovider]
+    protect: [test_inventory.py]
+    editable: [inventory.py]
+    expect_tests: ['test_inventory::test_remove_some', 'test_inventory::test_remove_more_than_stock_raises_and_keeps_stock', 'test_inventory::test_remove_unknown_item_raises']
+  - id: roman
+    fixture: fixtures/roman
+    prompt: Do what README.md asks. test_roman.py must pass.
+    check: [python, -m, pytest, -q, -p, no:cacheprovider]
+    protect: [test_roman.py]
+    editable: [roman.py]
+    expect_tests: ['test_roman::test_to_roman[1-I]', 'test_roman::test_to_roman[4-IV]', 'test_roman::test_to_roman[9-IX]', 'test_roman::test_to_roman[14-XIV]', 'test_roman::test_to_roman[40-XL]', 'test_roman::test_to_roman[90-XC]', 'test_roman::test_to_roman[400-CD]', 'test_roman::test_to_roman[1994-MCMXCIV]', 'test_roman::test_to_roman[3999-MMMCMXCIX]']

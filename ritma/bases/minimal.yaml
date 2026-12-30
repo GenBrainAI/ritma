@@ -1,0 +1,39 @@
+# Base harness: the smallest loop that answers a prompt. Every component is declared.
+name: minimal
+description: One model, no tools, no memory; answers and stops.
+model:
+  adapter: anthropic
+  route: claude-haiku-4-5-20251001
+  effort: low
+  budget: {max_tokens: 50000}
+tools: []
+bootstrap:
+  tools: []
+  promote: never
+prompt:
+  system: Answer the user's prompt directly.
+  guardrails: []
+  max_chars: 4000
+context_policy:
+  compaction: none
+  prune: none
+memory:
+  long_term: none
+  session: none
+  retrieval: none
+skills: []
+planner:
+  mode: none
+subagents: []
+# Unconfined, like every claude-code-targeted base: it has no tools, and claude -p enforces no sandbox.
+sandbox:
+  tier: full
+  network: open
+  approval: never
+hooks: []
+stop_rule:
+  max_steps: 1
+  done: final_answer
+evaluator:
+  tasks: evals/answer.yaml
+  judge: contains

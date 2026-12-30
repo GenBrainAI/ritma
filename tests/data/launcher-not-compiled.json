@@ -1,0 +1,38 @@
+{
+  "source_head": "c9543d3392c6556f032bf63963326789380b4505",
+  "manifest": {
+    "name": "probe",
+    "base": "deepseek-harness"
+  },
+  "not_compiled": {
+    "bootstrap.promote": "never",
+    "bootstrap.tools": [],
+    "context_policy.compaction": "none",
+    "context_policy.prune": "none",
+    "evaluator.judge": "model",
+    "evaluator.tasks": "evals/coding.yaml",
+    "hooks[0]": {
+      "on": "post_tool",
+      "tool": "*",
+      "action": "log"
+    },
+    "memory.long_term": "none",
+    "memory.retrieval": "none",
+    "memory.session": "local",
+    "model.budget": {
+      "max_tokens": 200000
+    },
+    "model.effort": "medium",
+    "planner.mode": "none",
+    "sandbox.fs": {
+      "read": [
+        "."
+      ],
+      "write": []
+    },
+    "sandbox.network": "open",
+    "sandbox.tier": "read_only",
+    "stop_rule.done": "final_answer",
+    "stop_rule.max_steps": 50
+  }
+}

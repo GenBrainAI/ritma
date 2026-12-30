@@ -1,0 +1,3 @@
+[{"id": "keep-read", "input": "q", "expected": "Read"},
+ {"id": "gain-word", "input": "q", "expected": "alpha"},
+ {"id": "gain-tool", "input": "q", "expected": "Grep"}]

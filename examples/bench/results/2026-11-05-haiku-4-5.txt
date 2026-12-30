@@ -1,0 +1,25 @@
+task      | bench-capable               | bench-no-tools             
+          | pass  turns     cost    sec | pass  turns     cost    sec
+---------------------------------------------------------------------
+median    | PASS      9  $0.0583   26.7 | FAIL      1  $0.1923  105.7
+slugify   | PASS      8  $0.0335   22.1 | KILL      -        -  300.6
+duration  | PASS      6  $0.0232   13.6 | FAIL      1  $0.5604   66.3
+inventory | PASS      7  $0.0283   17.4 | FAIL      1  $0.1296   95.6
+roman     | PASS      6  $0.0247   16.1 | FAIL      1  $0.1289   82.0
+---------------------------------------------------------------------
+total     | 5/5          $0.1680   95.9 | 0/5          $1.0112  650.2
+model calls: 10  spent: $1.6792  logs: .ritma/bench/20261105T140249Z-2a14e744
+
+Recorded 2026-11-05 with Claude Code 2.1.318, model claude-haiku-4-5, --max-budget-usd 0.5 per task,
+--max-total-usd 5. Command:
+  ritma bench examples/bench/capable.yaml examples/bench/broken.yaml --tasks examples/bench/tasks.yaml --max-total-usd 5
+
+Notes, read from the stream-json logs (kept under the git-ignored .ritma/bench/, not committed):
+- "spent" is an upper bound: no-tools/slugify was killed at the 300 s timer with no result event, so it is
+  charged its whole $0.50 budget. Costs reported by result events sum to $1.1792.
+- bench-no-tools still has the Agent tool, because it inherits the base's `explorer` subagent. Its runs spawned
+  agents that spawned agents (up to 20 concurrent); the explorer had Glob and Grep but no Read (a subagent's
+  tools appear bounded by the session's --tools). It never edited a file; median's run claimed "All tests now
+  pass" about a function that does not exist, and the check failed it.
+- no-tools/duration stopped on error_max_budget_usd at $0.56 of $0.50: background agents overshoot the cap.
+- With background agents a run emits several result events; "turns" is the last one's num_turns.

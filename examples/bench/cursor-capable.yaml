@@ -1,0 +1,12 @@
+# ritma bench --target cursor: a capable patch on the cursor base, on gemini-3.7-flash-low, the cheapest-looking
+# route `cursor-agent models` lists for this account (Flash, low). Cursor reports no cost; max_seconds bounds a run.
+name: cursor-capable
+base: cursor
+model:
+  adapter: cursor
+  route: gemini-3.7-flash-low
+prompt:
+  system: You are a coding agent. Work in the current directory, make the change asked for, and run the tests before you finish.
+stop_rule:
+  max_seconds: 300
+  done: final_answer

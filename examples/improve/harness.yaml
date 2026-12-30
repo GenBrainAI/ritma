@@ -1,0 +1,5 @@
+# The manifest `ritma improve` starts from. It is never changed by improve.
+name: probe
+base: minimal
+prompt: {system: Answer.}
+tools: [{id: read_file}]

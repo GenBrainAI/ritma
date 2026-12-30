@@ -1,0 +1,23 @@
+# ritma bench --target cursor known-negative: cursor-capable with only the reading tools, in read_only.
+# The target denies Write(**) and Shell(*), which cursor-agent enforces (docs/cursor-target.md): a denied edit
+# returns writePermissionDenied and a shell command off the allowlist is rejected. It should score lower.
+name: cursor-read-only
+base: cursor
+model:
+  adapter: cursor
+  route: gemini-3.7-flash-low
+prompt:
+  system: You are a coding agent. Work in the current directory, make the change asked for, and run the tests before you finish.
+tools:
+  - {id: read_file}
+  - {id: list_dir}
+  - {id: grep}
+  - {id: glob}
+sandbox:
+  tier: read_only
+  fs: {read: ["."]}
+  network: none
+  approval: never
+stop_rule:
+  max_seconds: 300
+  done: final_answer

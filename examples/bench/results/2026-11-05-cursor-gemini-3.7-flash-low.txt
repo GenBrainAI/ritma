@@ -1,0 +1,36 @@
+task      | cursor-capable              | cursor-read-only           
+          | pass  turns     cost    sec | pass  turns     cost    sec
+---------------------------------------------------------------------
+median    | PASS      -        -   42.5 | FAIL      -        -   24.1
+slugify   | PASS      -        -   33.7 | FAIL      -        -   24.1
+duration  | PASS      -        -   23.6 | FAIL      -        -   61.6
+inventory | PASS      -        -   22.8 | FAIL      -        -   84.2
+roman     | PASS      -        -   23.9 | FAIL      -        -   43.3
+---------------------------------------------------------------------
+total     | 5/5          $0.0000  146.5 | 0/5          $0.0000  237.3
+model calls: 10  spent: $0.0000  logs: .ritma/bench/20261105T145253Z-8b1005f3
+
+Recorded 2026-11-05 with cursor-agent 2026.09.26-dd393fe (team login), model gemini-3.7-flash-low, max_seconds
+300 per task. Command:
+  ritma bench examples/bench/cursor-capable.yaml examples/bench/cursor-broken.yaml --target cursor --tasks examples/bench/tasks.yaml
+
+Notes, read from the stream-json logs (kept under the git-ignored .ritma/bench/, not committed):
+- cursor-agent reports tokens and no cost, so cost reads $0.0000 and turns "-". Tokens per task
+  (input / cache read / output); Cursor reports cache reads separately from input:
+    capable:   median 29718/65332/852, slugify 35887/77053/1681, duration 29459/49930/656,
+               inventory 20971/46173/414, roman 24121/42264/862
+               total 140156 input, 280752 cache read, 4465 output
+    read-only: median 26087/53671/907, slugify 28343/65200/953, duration 71809/114464/1577,
+               inventory 64936/140995/2927, roman 35770/76553/2295
+               total 226945 input, 450883 cache read, 8659 output
+  All 10 runs: 367101 input, 731635 cache read, 13124 output.
+- Every capable run made one editToolCall that succeeded and 1-2 shell calls (pytest).
+- In the read-only runs every editToolCall returned writePermissionDenied (12) and every shellToolCall
+  permissionDenied (11). All five workspaces equal their fixtures afterwards (apart from the runtime's .cursor/).
+  The negative fails because of the permissions, not the model.
+- In duration and inventory the model spawned Cursor's subagent (taskToolCall), which no manifest field
+  declares and the target cannot turn off. The subagent ran under the same permissions: its writes and
+  shell calls were blocked too, and it reported that. Ungated calls also seen: getMcpToolsToolCall (no MCP
+  server configured) and askQuestionToolCall (rejected: nobody answers in -p).
+- No run was killed; every run ended on a success result event (exit 0).
+- Not dollar-capped: --max-total-usd cannot bound a cursor bench. The run was bounded by 10 runs and the 300 s timer.

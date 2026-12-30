@@ -1,0 +1,8 @@
+# Adds the file-changing tools and the shell, so the agent can edit and run the tests.
+tools:
+  - {id: read_file}
+  - {id: glob}
+  - {id: grep}
+  - {id: edit_file}
+  - {id: write_file}
+  - {id: bash}

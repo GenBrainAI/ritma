@@ -1,0 +1,48 @@
+# Base harness: a coding agent in the shape of OpenAI's Codex CLI. Every component is declared.
+# It declares only what `ritma build --base codex` can enforce on Codex 0.160: the shell (bash) and
+# apply_patch (write_file, edit_file) are always on in Codex, so both are declared; the reading tools run
+# through the shell. No todo (Codex 0.160 offers no plan tool), no web_fetch (network is off).
+name: codex
+description: Coding agent with Codex's shell and apply_patch, in its workspace-write sandbox, asking nobody.
+model:
+  adapter: openai
+  route: gpt-5.6-luna
+  effort: medium
+tools:
+  - {id: read_file}
+  - {id: write_file}
+  - {id: edit_file}
+  - {id: list_dir}
+  - {id: grep}
+  - {id: glob}
+  - {id: bash}
+bootstrap:
+  tools: [read_file, write_file, edit_file, list_dir, grep, glob, bash]
+  promote: never
+prompt:
+  system: You are a coding agent. Work in the repository you are given and verify changes before reporting.
+  guardrails:
+    - Never print or commit secrets.
+  max_chars: 20000
+context_policy:
+  compaction: summarize
+memory:
+  long_term: none
+  session: none
+skills: []
+planner:
+  mode: none
+subagents: []
+# Codex enforces these: workspace-write confines writes to the workspace (and /tmp), network_access=false
+# cuts the network. It reads the whole disk, so no fs scope is declared.
+sandbox:
+  tier: workspace_write
+  network: none
+  approval: never
+hooks: []
+stop_rule:
+  max_seconds: 1800
+  done: final_answer
+evaluator:
+  tasks: evals/coding.yaml
+  judge: model

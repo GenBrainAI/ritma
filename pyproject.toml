@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ritma"
+version = "0.1.0"
+description = "Ritma: a harness declared as a data-only YAML manifest, patched on a vetted base"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{ name = "Moshe Beeri" }]
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6"]
+
+[project.optional-dependencies]
+# `ritma bench` and `ritma improve --probe bench` run each task's check as pytest in the running interpreter.
+bench = ["pytest>=8"]
+test = ["pytest>=8"]
+
+[project.scripts]
+ritma = "ritma.cli:main"
+
+[tool.setuptools]
+packages = ["ritma"]
+
+[tool.setuptools.package-data]
+ritma = ["registry.yaml", "bases/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

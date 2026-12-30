@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "runtime": "claude-code",
+  "model_calls": 25,
+  "spent_usd": 1.49613,
+  "max_total_usd": 3.5,
+  "logs": ".ritma/bench/20261105T143723Z-fe06850f",
+  "probes": [
+    {
+      "probe": "input",
+      "passed": 0,
+      "total": 5,
+      "charged_usd": 0.652145,
+      "logs": ".ritma/bench/20261105T143723Z-fe06850f/0-input"
+    },
+    {
+      "probe": "add-bash.yaml",
+      "passed": 5,
+      "total": 5,
+      "charged_usd": 0.126032,
+      "logs": ".ritma/bench/20261105T143723Z-fe06850f/1-add-bash.yaml"
+    },
+    {
+      "probe": "add-edit-tools.yaml",
+      "passed": 5,
+      "total": 5,
+      "charged_usd": 0.133125,
+      "logs": ".ritma/bench/20261105T143723Z-fe06850f/2-add-edit-tools.yaml"
+    },
+    {
+      "probe": "insist-on-tests.yaml",
+      "passed": 0,
+      "total": 5,
+      "charged_usd": 0.259108,
+      "logs": ".ritma/bench/20261105T143723Z-fe06850f/3-insist-on-tests.yaml"
+    },
+    {
+      "probe": "more-steps.yaml",
+      "passed": 0,
+      "total": 5,
+      "charged_usd": 0.32572,
+      "logs": ".ritma/bench/20261105T143723Z-fe06850f/4-more-steps.yaml"
+    }
+  ],
+  "mode": "bench",
+  "judge": "check",
+  "target": "claude-code",
+  "input_sha256": "83a40b7a0552a63b689b5dd1cc889bfa1015ad422e401e2fd081f897fdbda84f",
+  "tasks_sha256": "7a9012d596ff4f0aad2e1d0b13770c0159b7ed2c672852e3d0110e2755b02eca",
+  "patch": {
+    "tools": [
+      {
+        "id": "read_file"
+      },
+      {
+        "id": "glob"
+      },
+      {
+        "id": "grep"
+      },
+      {
+        "id": "bash"
+      }
+    ]
+  },
+  "score": {
+    "input": 0.0,
+    "patched": 1.0
+  },
+  "table": [
+    {
+      "id": "median",
+      "input": false,
+      "patched": true
+    },
+    {
+      "id": "slugify",
+      "input": false,
+      "patched": true
+    },
+    {
+      "id": "duration",
+      "input": false,
+      "patched": true
+    },
+    {
+      "id": "inventory",
+      "input": false,
+      "patched": true
+    },
+    {
+      "id": "roman",
+      "input": false,
+      "patched": true
+    }
+  ],
+  "proposals": [
+    {
+      "id": "add-bash.yaml",
+      "components": [
+        "tools"
+      ],
+      "score": 1.0,
+      "lost": [],
+      "gained": [
+        "median",
+        "slugify",
+        "duration",
+        "inventory",
+        "roman"
+      ],
+      "patch": {
+        "tools": [
+          {
+            "id": "read_file"
+          },
+          {
+            "id": "glob"
+          },
+          {
+            "id": "grep"
+          },
+          {
+            "id": "bash"
+          }
+        ]
+      },
+      "patch_sha256": "50d5fd67a8c3b3c18f4105803b50238fa8ab8cc2a1103c2a92c00d08f607b255",
+      "status": "composed"
+    },
+    {
+      "id": "add-edit-tools.yaml",
+      "components": [
+        "tools"
+      ],
+      "score": 1.0,
+      "lost": [],
+      "gained": [
+        "median",
+        "slugify",
+        "duration",
+        "inventory",
+        "roman"
+      ],
+      "patch": {
+        "tools": [
+          {
+            "id": "read_file"
+          },
+          {
+            "id": "glob"
+          },
+          {
+            "id": "grep"
+          },
+          {
+            "id": "edit_file"
+          },
+          {
+            "id": "write_file"
+          },
+          {
+            "id": "bash"
+          }
+        ]
+      },
+      "patch_sha256": "fdf98bdfa1f7005faddf650fc7e6a9f2a106b5638a1ee6b898987907dd851c9e",
+      "status": "dropped",
+      "reason": "adds no task to the composed patch"
+    },
+    {
+      "id": "insist-on-tests.yaml",
+      "components": [
+        "prompt"
+      ],
+      "score": 0.0,
+      "lost": [],
+      "gained": [],
+      "patch": {
+        "prompt": {
+          "system": "You are a careful coding agent. Read the failing tests first, fix the code they test, and make sure every test passes before you finish. Never edit the tests."
+        }
+      },
+      "patch_sha256": "8b9aa1af69c74f4a6f423f6f6979eacf1f749572ad75cd501b47c895cd0a4dce",
+      "status": "rejected",
+      "reason": "gains no task"
+    },
+    {
+      "id": "more-steps.yaml",
+      "components": [
+        "stop_rule"
+      ],
+      "score": 0.0,
+      "lost": [],
+      "gained": [],
+      "patch": {
+        "stop_rule": {
+          "max_steps": 60,
+          "max_seconds": 300,
+          "done": "final_answer"
+        }
+      },
+      "patch_sha256": "daf74d478361ded73d786438d0f9581e87ebdb36393428c6dab02b1ef8a66932",
+      "status": "rejected",
+      "reason": "gains no task"
+    }
+  ],
+  "result_sha256": "598e6e8ee70999988343dc96a6785582caac925553dd9c669c53d1fca0ac0dcc"
+}

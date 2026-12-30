@@ -1,0 +1,141 @@
+# ritma bench tasks-v2: ten multi-file tasks meant to land a reasonable harness on a cheap model between
+# the floor and the ceiling. Each fixture is a small package; the bug needs search to locate, some need
+# the tests run to see, two carry a misleading file (pricing's FIXME, retry's legacy copy, configmerge's
+# memo), and notify changes an API used across modules. Each check must fail on the untouched fixture;
+# a reference solution in tests/data/bench_solutions_v2 passes it. Test files are protected.
+tasks:
+  - id: pricing
+    fixture: fixtures/pricing
+    prompt: 'Checkout totals are wrong for some carts. Make the tests in tests/ pass without editing them.'
+    check: [python, -m, pytest, -q, -p, no:cacheprovider, tests]
+    protect: [tests/test_checkout.py]
+    editable: ['shop/**']
+    expect_tests:
+      - 'tests.test_checkout::test_plain_total'
+      - 'tests.test_checkout::test_tax_only'
+      - 'tests.test_checkout::test_rounds_half_up'
+      - 'tests.test_checkout::test_discount_applies_before_tax'
+      - 'tests.test_checkout::test_percent_discount_before_tax'
+      - 'tests.test_checkout::test_fixed_discount_never_goes_negative'
+  - id: eventlog
+    fixture: fixtures/eventlog
+    prompt: 'Do what README.md asks. The tests in tests/ must pass; do not edit them.'
+    check: [python, -m, pytest, -q, -p, no:cacheprovider, tests]
+    protect: [tests/test_replay.py]
+    editable: ['evlog/**']
+    expect_tests:
+      - 'tests.test_replay::test_time_order_with_unpadded_timestamps'
+      - 'tests.test_replay::test_hours_are_not_padded_either'
+      - 'tests.test_replay::test_balance'
+      - 'tests.test_replay::test_retried_event_applies_once'
+      - 'tests.test_replay::test_overdraft_is_skipped'
+  - id: configmerge
+    fixture: fixtures/configmerge
+    prompt: 'load() returns wrong configuration when it is called more than once in a process. Find the root cause and fix it; the tests in tests/ must pass and must not be edited.'
+    check: [python, -m, pytest, -q, -p, no:cacheprovider, tests]
+    protect: [tests/test_loader.py]
+    editable: ['cfg/**']
+    expect_tests:
+      - 'tests.test_loader::test_override_then_defaults_again'
+      - 'tests.test_loader::test_lists_are_replaced'
+      - 'tests.test_loader::test_defaults_are_never_changed'
+      - 'tests.test_loader::test_result_does_not_alias_defaults'
+  - id: units
+    fixture: fixtures/units
+    prompt: 'Do what README.md asks. All tests in tests/ must pass; do not edit them.'
+    check: [python, -m, pytest, -q, -p, no:cacheprovider, tests]
+    protect: [tests/test_units.py]
+    editable: ['units/**']
+    expect_tests:
+      - 'tests.test_units::test_existing_units'
+      - 'tests.test_units::test_cross_dimension_raises'
+      - 'tests.test_units::test_temperature[0-C-F-32]'
+      - 'tests.test_units::test_temperature[100-C-F-212]'
+      - 'tests.test_units::test_temperature[-40-F-C--40]'
+      - 'tests.test_units::test_temperature[0-K-C--273.15]'
+      - 'tests.test_units::test_temperature[32-F-K-273.15]'
+      - 'tests.test_units::test_temperature[25-C-C-25]'
+      - 'tests.test_units::test_parse_temperatures'
+      - 'tests.test_units::test_show_temperature'
+  - id: scheduler
+    fixture: fixtures/scheduler
+    prompt: 'Some scheduling tests fail. Find the cause and fix it without editing the tests.'
+    check: [python, -m, pytest, -q, -p, no:cacheprovider, tests]
+    protect: [tests/test_rules.py]
+    editable: ['sched/**']
+    expect_tests:
+      - 'tests.test_rules::test_daily_and_weekly'
+      - 'tests.test_rules::test_monthly_simple'
+      - 'tests.test_rules::test_monthly_rolls_the_year'
+      - 'tests.test_rules::test_month_end_is_clamped'
+      - 'tests.test_rules::test_going_back'
+      - 'tests.test_rules::test_runs_keep_stepping_from_the_clamped_date'
+  - id: retry
+    fixture: fixtures/retry
+    prompt: 'The retry decorator misbehaves; tests/test_retry.py shows how. Fix the library so the tests pass, without editing tests.'
+    check: [python, -m, pytest, -q, -p, no:cacheprovider, tests]
+    protect: [tests/test_retry.py]
+    editable: ['rpkg/**']
+    expect_tests:
+      - 'tests.test_retry::test_succeeds_after_retries'
+      - 'tests.test_retry::test_last_exception_propagates'
+      - 'tests.test_retry::test_other_exceptions_are_not_retried'
+      - 'tests.test_retry::test_fetch'
+  - id: toposort
+    fixture: fixtures/toposort
+    prompt: 'Make the tests in tests/ pass; the docstring of dag.topo.toposort states the contract. Do not edit the tests.'
+    check: [python, -m, pytest, -q, -p, no:cacheprovider, tests]
+    protect: [tests/test_topo.py]
+    editable: ['dag/**']
+    expect_tests:
+      - 'tests.test_topo::test_order_respects_edges_and_ties_are_smallest_first'
+      - 'tests.test_topo::test_deterministic_on_many_nodes'
+      - 'tests.test_topo::test_cycle_raises_with_its_nodes'
+      - 'tests.test_topo::test_self_loop_is_a_cycle'
+  - id: csvio
+    fixture: fixtures/csvio
+    prompt: 'Make the round-trip tests in tests/ pass. Do not edit the tests.'
+    check: [python, -m, pytest, -q, -p, no:cacheprovider, tests]
+    protect: [tests/test_roundtrip.py]
+    editable: ['csvio/**']
+    expect_tests:
+      - 'tests.test_roundtrip::test_writes_rfc4180'
+      - 'tests.test_roundtrip::test_each_row_round_trips[id]'
+      - 'tests.test_roundtrip::test_each_row_round_trips[1]'
+      - 'tests.test_roundtrip::test_each_row_round_trips[2]'
+      - 'tests.test_roundtrip::test_each_row_round_trips[3]'
+      - 'tests.test_roundtrip::test_each_row_round_trips[4]'
+      - 'tests.test_roundtrip::test_each_row_round_trips[5]'
+      - 'tests.test_roundtrip::test_each_row_round_trips[6]'
+      - 'tests.test_roundtrip::test_each_row_round_trips[7]'
+      - 'tests.test_roundtrip::test_the_table_round_trips'
+      - 'tests.test_roundtrip::test_empty_trailing_field'
+  - id: semver
+    fixture: fixtures/semver
+    prompt: 'Do what README.md asks. The tests in tests/ must pass; do not edit them.'
+    check: [python, -m, pytest, -q, -p, no:cacheprovider, tests]
+    protect: [tests/test_compare.py]
+    editable: ['ver/**']
+    expect_tests:
+      - 'tests.test_compare::test_spec_order[0]'
+      - 'tests.test_compare::test_spec_order[1]'
+      - 'tests.test_compare::test_spec_order[2]'
+      - 'tests.test_compare::test_spec_order[3]'
+      - 'tests.test_compare::test_spec_order[4]'
+      - 'tests.test_compare::test_spec_order[5]'
+      - 'tests.test_compare::test_spec_order[6]'
+      - 'tests.test_compare::test_spec_order[7]'
+      - 'tests.test_compare::test_spec_order[8]'
+      - 'tests.test_compare::test_spec_order[9]'
+      - 'tests.test_compare::test_build_metadata_is_ignored'
+      - 'tests.test_compare::test_newest'
+  - id: notify
+    fixture: fixtures/notify
+    prompt: 'Do what README.md asks. The tests in tests/ must pass; do not edit them.'
+    check: [python, -m, pytest, -q, -p, no:cacheprovider, tests]
+    protect: [tests/test_notify.py]
+    editable: ['notify/**']
+    expect_tests:
+      - 'tests.test_notify::test_send_takes_a_message'
+      - 'tests.test_notify::test_send_refuses_a_plain_string'
+      - 'tests.test_notify::test_every_caller_sends_a_message'

@@ -1,0 +1,3 @@
+# Only the prompt: it cannot give the agent a way to change a file, so it should gain nothing.
+prompt:
+  system: You are a careful coding agent. Read the failing tests first, fix the code they test, and make sure every test passes before you finish. Never edit the tests.

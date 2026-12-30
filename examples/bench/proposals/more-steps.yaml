@@ -1,0 +1,5 @@
+# Only the step limit: more turns without a way to change a file should gain nothing.
+stop_rule:
+  max_steps: 60
+  max_seconds: 300
+  done: final_answer

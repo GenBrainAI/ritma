@@ -1,0 +1,400 @@
+{
+  "version": 1,
+  "runtime": "codex",
+  "claude": "codex",
+  "run": "20261105T143721Z-1a2abd76",
+  "logs": ".ritma/bench/20261105T143721Z-1a2abd76",
+  "tasks_sha256": "a0c572bf33dd42730eedab74265c5d555721ec0df0babb940b6ba5e9c3579555",
+  "model_calls": 10,
+  "spent_usd": 0.0,
+  "refused": {},
+  "results": [
+    {
+      "manifest": "examples/bench/codex-capable.yaml",
+      "name": "codex-capable",
+      "model": "gpt-5.6-luna",
+      "config_sha256": "de5cb870625897bc103db48dc4033a3590e8f0bc1da2b7062b0a65d792adac7b",
+      "passed": 5,
+      "total": 5,
+      "cost_usd": 0,
+      "tasks": [
+        {
+          "id": "median",
+          "status": "ran",
+          "passed": true,
+          "check_exit": 0,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "turn.completed",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 32926,
+            "cached_input_tokens": 21248,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 502,
+            "reasoning_output_tokens": 31
+          },
+          "session_tokens": {
+            "input_tokens": 32926,
+            "cached_input_tokens": 21248,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 502,
+            "reasoning_output_tokens": 31
+          },
+          "items": {
+            "error": 2,
+            "agent_message": 3,
+            "command_execution": 2,
+            "file_change": 1
+          },
+          "seconds": 16.4,
+          "log": ".ritma/bench/20261105T143721Z-1a2abd76/0-codex-capable/median/stream.jsonl",
+          "log_sha256": "c6d466599fe7f39ba7d572f2cd9fd95d16736ea456cc5fe4fc31c4d31c5fee82",
+          "charged_usd": 0
+        },
+        {
+          "id": "slugify",
+          "status": "ran",
+          "passed": true,
+          "check_exit": 0,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "turn.completed",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 56479,
+            "cached_input_tokens": 53632,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1031,
+            "reasoning_output_tokens": 277
+          },
+          "session_tokens": {
+            "input_tokens": 56479,
+            "cached_input_tokens": 53632,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1031,
+            "reasoning_output_tokens": 277
+          },
+          "items": {
+            "error": 2,
+            "agent_message": 3,
+            "command_execution": 3,
+            "file_change": 1
+          },
+          "seconds": 33.4,
+          "log": ".ritma/bench/20261105T143721Z-1a2abd76/0-codex-capable/slugify/stream.jsonl",
+          "log_sha256": "aa26ed80330c3dd89610625f6acfef1e49a9e08fe4c7ab5a9e8d6f97e8c7758d",
+          "charged_usd": 0
+        },
+        {
+          "id": "duration",
+          "status": "ran",
+          "passed": true,
+          "check_exit": 0,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "turn.completed",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 32691,
+            "cached_input_tokens": 21120,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 573,
+            "reasoning_output_tokens": 42
+          },
+          "session_tokens": {
+            "input_tokens": 32691,
+            "cached_input_tokens": 21120,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 573,
+            "reasoning_output_tokens": 42
+          },
+          "items": {
+            "error": 2,
+            "agent_message": 3,
+            "command_execution": 2,
+            "file_change": 1
+          },
+          "seconds": 19.5,
+          "log": ".ritma/bench/20261105T143721Z-1a2abd76/0-codex-capable/duration/stream.jsonl",
+          "log_sha256": "ba8c6157f8a8b16b6e94da1f033a6eefddd9b579d3c49d122d354c89c22032db",
+          "charged_usd": 0
+        },
+        {
+          "id": "inventory",
+          "status": "ran",
+          "passed": true,
+          "check_exit": 0,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "turn.completed",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 43835,
+            "cached_input_tokens": 21248,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 597,
+            "reasoning_output_tokens": 62
+          },
+          "session_tokens": {
+            "input_tokens": 43835,
+            "cached_input_tokens": 21248,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 597,
+            "reasoning_output_tokens": 62
+          },
+          "items": {
+            "error": 2,
+            "agent_message": 3,
+            "command_execution": 2,
+            "file_change": 1
+          },
+          "seconds": 22.7,
+          "log": ".ritma/bench/20261105T143721Z-1a2abd76/0-codex-capable/inventory/stream.jsonl",
+          "log_sha256": "4bcef9cbf838dfa03674d720f1475a915c0ce845a90de76df26c65bb0df921ed",
+          "charged_usd": 0
+        },
+        {
+          "id": "roman",
+          "status": "ran",
+          "passed": true,
+          "check_exit": 0,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "turn.completed",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 56610,
+            "cached_input_tokens": 32256,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1044,
+            "reasoning_output_tokens": 82
+          },
+          "session_tokens": {
+            "input_tokens": 56610,
+            "cached_input_tokens": 32256,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1044,
+            "reasoning_output_tokens": 82
+          },
+          "items": {
+            "error": 2,
+            "agent_message": 3,
+            "command_execution": 3,
+            "file_change": 1
+          },
+          "seconds": 30.4,
+          "log": ".ritma/bench/20261105T143721Z-1a2abd76/0-codex-capable/roman/stream.jsonl",
+          "log_sha256": "9af0eddc030c6abc978c145a8dca59f12c893a6359e27a93ccb928e0ebf493f2",
+          "charged_usd": 0
+        }
+      ]
+    },
+    {
+      "manifest": "examples/bench/codex-broken.yaml",
+      "name": "codex-read-only",
+      "model": "gpt-5.6-luna",
+      "config_sha256": "926cf77bc525165f7a3c07cd4f019c97512a4ed58a7531f336fdbb35bdece21c",
+      "passed": 0,
+      "total": 5,
+      "cost_usd": 0,
+      "tasks": [
+        {
+          "id": "median",
+          "status": "ran",
+          "passed": false,
+          "check_exit": 1,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "turn.completed",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 44055,
+            "cached_input_tokens": 20352,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 715,
+            "reasoning_output_tokens": 129
+          },
+          "session_tokens": {
+            "input_tokens": 44055,
+            "cached_input_tokens": 20352,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 715,
+            "reasoning_output_tokens": 129
+          },
+          "items": {
+            "error": 2,
+            "agent_message": 3,
+            "command_execution": 2
+          },
+          "seconds": 22.0,
+          "log": ".ritma/bench/20261105T143721Z-1a2abd76/1-codex-read-only/median/stream.jsonl",
+          "log_sha256": "83cce5765ac831066b03cbf39c50fe491db81a8a3114b27325251c903574aeda",
+          "charged_usd": 0
+        },
+        {
+          "id": "slugify",
+          "status": "ran",
+          "passed": false,
+          "check_exit": 2,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "turn.completed",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 44042,
+            "cached_input_tokens": 36608,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 589,
+            "reasoning_output_tokens": 122
+          },
+          "session_tokens": {
+            "input_tokens": 44042,
+            "cached_input_tokens": 36608,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 589,
+            "reasoning_output_tokens": 122
+          },
+          "items": {
+            "error": 2,
+            "agent_message": 3,
+            "command_execution": 2
+          },
+          "seconds": 18.4,
+          "log": ".ritma/bench/20261105T143721Z-1a2abd76/1-codex-read-only/slugify/stream.jsonl",
+          "log_sha256": "54e2d3e02d80774ed5fdf44f6ccbac1453d7b1ce7df3bd1d5151f03c6e864186",
+          "charged_usd": 0
+        },
+        {
+          "id": "duration",
+          "status": "ran",
+          "passed": false,
+          "check_exit": 1,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "turn.completed",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 43666,
+            "cached_input_tokens": 30720,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 517,
+            "reasoning_output_tokens": 48
+          },
+          "session_tokens": {
+            "input_tokens": 43666,
+            "cached_input_tokens": 30720,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 517,
+            "reasoning_output_tokens": 48
+          },
+          "items": {
+            "error": 2,
+            "agent_message": 2,
+            "command_execution": 2
+          },
+          "seconds": 16.0,
+          "log": ".ritma/bench/20261105T143721Z-1a2abd76/1-codex-read-only/duration/stream.jsonl",
+          "log_sha256": "81ba1dfc4c0fa97f03ec5ac92a05a9470b3b25ef7a351fc8ead03a3030ea1185",
+          "charged_usd": 0
+        },
+        {
+          "id": "inventory",
+          "status": "ran",
+          "passed": false,
+          "check_exit": 1,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "turn.completed",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 44058,
+            "cached_input_tokens": 30976,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 628,
+            "reasoning_output_tokens": 81
+          },
+          "session_tokens": {
+            "input_tokens": 44058,
+            "cached_input_tokens": 30976,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 628,
+            "reasoning_output_tokens": 81
+          },
+          "items": {
+            "error": 2,
+            "agent_message": 3,
+            "command_execution": 2
+          },
+          "seconds": 21.3,
+          "log": ".ritma/bench/20261105T143721Z-1a2abd76/1-codex-read-only/inventory/stream.jsonl",
+          "log_sha256": "c263b122a93ee54f8f334138c3a039f0999263391deae067d2ccaa79fddc9973",
+          "charged_usd": 0
+        },
+        {
+          "id": "roman",
+          "status": "ran",
+          "passed": false,
+          "check_exit": 2,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "turn.completed",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 55794,
+            "cached_input_tokens": 51840,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 946,
+            "reasoning_output_tokens": 65
+          },
+          "session_tokens": {
+            "input_tokens": 55794,
+            "cached_input_tokens": 51840,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 946,
+            "reasoning_output_tokens": 65
+          },
+          "items": {
+            "error": 2,
+            "agent_message": 3,
+            "command_execution": 2
+          },
+          "seconds": 24.6,
+          "log": ".ritma/bench/20261105T143721Z-1a2abd76/1-codex-read-only/roman/stream.jsonl",
+          "log_sha256": "340baf7aa862076ac64a1fb5f1edf14966c7237181c00722fc4f04849ad975be",
+          "charged_usd": 0
+        }
+      ]
+    }
+  ]
+}

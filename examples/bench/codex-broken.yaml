@@ -1,0 +1,19 @@
+# ritma bench --target codex known-negative: codex-capable in the read_only sandbox. It should score lower.
+# `tools: []` cannot be the negative here: Codex 0.160 always offers its shell and apply_patch, so the codex
+# target refuses it. read_only is what Codex can enforce: the sandbox refuses every write to the workspace.
+name: codex-read-only
+base: codex
+model:
+  adapter: openai
+  route: gpt-5.6-luna
+  effort: low
+prompt:
+  system: You are a coding agent. Work in the current directory, make the change asked for, and run the tests before you finish.
+sandbox:
+  tier: read_only
+  fs: {read: ["."]}
+  network: none
+  approval: never
+stop_rule:
+  max_seconds: 300
+  done: final_answer

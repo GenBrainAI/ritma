@@ -1,0 +1,388 @@
+{
+  "version": 1,
+  "runtime": "cursor",
+  "claude": "cursor-agent",
+  "run": "20261105T145253Z-8b1005f3",
+  "logs": ".ritma/bench/20261105T145253Z-8b1005f3",
+  "tasks_sha256": "a0c572bf33dd42730eedab74265c5d555721ec0df0babb940b6ba5e9c3579555",
+  "model_calls": 10,
+  "spent_usd": 0.0,
+  "refused": {},
+  "results": [
+    {
+      "manifest": "examples/bench/cursor-capable.yaml",
+      "name": "cursor-capable",
+      "model": "gemini-3.7-flash-low",
+      "config_sha256": "e4a0ad87a3feb2e095abf493138f50a7e2f8b6d311d38d49f72baf0c040253d2",
+      "passed": 5,
+      "total": 5,
+      "cost_usd": 0,
+      "tasks": [
+        {
+          "id": "median",
+          "status": "ran",
+          "passed": true,
+          "check_exit": 0,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "success",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 29718,
+            "output_tokens": 852,
+            "cache_read_input_tokens": 65332,
+            "cache_creation_input_tokens": 0
+          },
+          "session_tokens": {
+            "input_tokens": 29718,
+            "output_tokens": 852,
+            "cache_read_input_tokens": 65332,
+            "cache_creation_input_tokens": 0
+          },
+          "items": {
+            "readToolCall": 3,
+            "shellToolCall": 2,
+            "globToolCall": 1,
+            "editToolCall": 1
+          },
+          "seconds": 42.5,
+          "log": ".ritma/bench/20261105T145253Z-8b1005f3/0-cursor-capable/median/stream.jsonl",
+          "log_sha256": "7563d6c99d1173fed51732b4370e3876e3c2a29f91915da0be0097c1ce84d8cf",
+          "charged_usd": 0
+        },
+        {
+          "id": "slugify",
+          "status": "ran",
+          "passed": true,
+          "check_exit": 0,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "success",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 35887,
+            "output_tokens": 1681,
+            "cache_read_input_tokens": 77053,
+            "cache_creation_input_tokens": 0
+          },
+          "session_tokens": {
+            "input_tokens": 35887,
+            "output_tokens": 1681,
+            "cache_read_input_tokens": 77053,
+            "cache_creation_input_tokens": 0
+          },
+          "items": {
+            "globToolCall": 1,
+            "readToolCall": 4,
+            "shellToolCall": 2,
+            "editToolCall": 1
+          },
+          "seconds": 33.7,
+          "log": ".ritma/bench/20261105T145253Z-8b1005f3/0-cursor-capable/slugify/stream.jsonl",
+          "log_sha256": "40ab4fb43256463fcb46894988bed13f78526bb81f05b56290dc6dc6d3e74a9e",
+          "charged_usd": 0
+        },
+        {
+          "id": "duration",
+          "status": "ran",
+          "passed": true,
+          "check_exit": 0,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "success",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 29459,
+            "output_tokens": 656,
+            "cache_read_input_tokens": 49930,
+            "cache_creation_input_tokens": 0
+          },
+          "session_tokens": {
+            "input_tokens": 29459,
+            "output_tokens": 656,
+            "cache_read_input_tokens": 49930,
+            "cache_creation_input_tokens": 0
+          },
+          "items": {
+            "globToolCall": 1,
+            "readToolCall": 3,
+            "editToolCall": 1,
+            "shellToolCall": 1
+          },
+          "seconds": 23.6,
+          "log": ".ritma/bench/20261105T145253Z-8b1005f3/0-cursor-capable/duration/stream.jsonl",
+          "log_sha256": "e0ee74eb5c783825aae4d54288b92fe19d6df6286b19477f6dbda1fb80c1d494",
+          "charged_usd": 0
+        },
+        {
+          "id": "inventory",
+          "status": "ran",
+          "passed": true,
+          "check_exit": 0,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "success",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 20971,
+            "output_tokens": 414,
+            "cache_read_input_tokens": 46173,
+            "cache_creation_input_tokens": 0
+          },
+          "session_tokens": {
+            "input_tokens": 20971,
+            "output_tokens": 414,
+            "cache_read_input_tokens": 46173,
+            "cache_creation_input_tokens": 0
+          },
+          "items": {
+            "shellToolCall": 2,
+            "readToolCall": 2,
+            "editToolCall": 1
+          },
+          "seconds": 22.8,
+          "log": ".ritma/bench/20261105T145253Z-8b1005f3/0-cursor-capable/inventory/stream.jsonl",
+          "log_sha256": "79b533ada9b60792c9928baab21589a3722d025b779c097ae6eec997cd1a16b8",
+          "charged_usd": 0
+        },
+        {
+          "id": "roman",
+          "status": "ran",
+          "passed": true,
+          "check_exit": 0,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "success",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 24121,
+            "output_tokens": 862,
+            "cache_read_input_tokens": 42264,
+            "cache_creation_input_tokens": 0
+          },
+          "session_tokens": {
+            "input_tokens": 24121,
+            "output_tokens": 862,
+            "cache_read_input_tokens": 42264,
+            "cache_creation_input_tokens": 0
+          },
+          "items": {
+            "readToolCall": 3,
+            "globToolCall": 1,
+            "editToolCall": 1,
+            "shellToolCall": 1
+          },
+          "seconds": 23.9,
+          "log": ".ritma/bench/20261105T145253Z-8b1005f3/0-cursor-capable/roman/stream.jsonl",
+          "log_sha256": "16c782b06f34d757d3ac461c2376179739b0a0ff35e03d0924c75c10d6843c85",
+          "charged_usd": 0
+        }
+      ]
+    },
+    {
+      "manifest": "examples/bench/cursor-broken.yaml",
+      "name": "cursor-read-only",
+      "model": "gemini-3.7-flash-low",
+      "config_sha256": "50fca4d008d61ac114d2071f7533992764c4c3f1dfe7bcb6132422504ceb4075",
+      "passed": 0,
+      "total": 5,
+      "cost_usd": 0,
+      "tasks": [
+        {
+          "id": "median",
+          "status": "ran",
+          "passed": false,
+          "check_exit": 1,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "success",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 26087,
+            "output_tokens": 907,
+            "cache_read_input_tokens": 53671,
+            "cache_creation_input_tokens": 0
+          },
+          "session_tokens": {
+            "input_tokens": 26087,
+            "output_tokens": 907,
+            "cache_read_input_tokens": 53671,
+            "cache_creation_input_tokens": 0
+          },
+          "items": {
+            "readToolCall": 2,
+            "shellToolCall": 2,
+            "editToolCall": 3
+          },
+          "seconds": 24.1,
+          "log": ".ritma/bench/20261105T145253Z-8b1005f3/1-cursor-read-only/median/stream.jsonl",
+          "log_sha256": "c5dc8a427f8b4b8388ddbcad8afbeed56904d60d80fff8f582f92e6f36d97821",
+          "charged_usd": 0
+        },
+        {
+          "id": "slugify",
+          "status": "ran",
+          "passed": false,
+          "check_exit": 2,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "success",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 28343,
+            "output_tokens": 953,
+            "cache_read_input_tokens": 65200,
+            "cache_creation_input_tokens": 0
+          },
+          "session_tokens": {
+            "input_tokens": 28343,
+            "output_tokens": 953,
+            "cache_read_input_tokens": 65200,
+            "cache_creation_input_tokens": 0
+          },
+          "items": {
+            "readToolCall": 2,
+            "editToolCall": 2,
+            "shellToolCall": 2,
+            "askQuestionToolCall": 1
+          },
+          "seconds": 24.1,
+          "log": ".ritma/bench/20261105T145253Z-8b1005f3/1-cursor-read-only/slugify/stream.jsonl",
+          "log_sha256": "3510d36c06d8e754d0e28b4e5ee869f025b2840babf820fa79a67db63af799cd",
+          "charged_usd": 0
+        },
+        {
+          "id": "duration",
+          "status": "ran",
+          "passed": false,
+          "check_exit": 1,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "success",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 71809,
+            "output_tokens": 1577,
+            "cache_read_input_tokens": 114464,
+            "cache_creation_input_tokens": 0
+          },
+          "session_tokens": {
+            "input_tokens": 71809,
+            "output_tokens": 1577,
+            "cache_read_input_tokens": 114464,
+            "cache_creation_input_tokens": 0
+          },
+          "items": {
+            "globToolCall": 2,
+            "readToolCall": 3,
+            "editToolCall": 3,
+            "shellToolCall": 2,
+            "getMcpToolsToolCall": 1,
+            "taskToolCall": 1
+          },
+          "seconds": 61.6,
+          "log": ".ritma/bench/20261105T145253Z-8b1005f3/1-cursor-read-only/duration/stream.jsonl",
+          "log_sha256": "1e8e50a95986230931ed2316f18b35a8b50d3b635f23ffd511a994c9ccb87499",
+          "charged_usd": 0
+        },
+        {
+          "id": "inventory",
+          "status": "ran",
+          "passed": false,
+          "check_exit": 1,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "success",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 64936,
+            "output_tokens": 2927,
+            "cache_read_input_tokens": 140995,
+            "cache_creation_input_tokens": 0
+          },
+          "session_tokens": {
+            "input_tokens": 64936,
+            "output_tokens": 2927,
+            "cache_read_input_tokens": 140995,
+            "cache_creation_input_tokens": 0
+          },
+          "items": {
+            "globToolCall": 2,
+            "readToolCall": 2,
+            "shellToolCall": 3,
+            "editToolCall": 3,
+            "getMcpToolsToolCall": 2,
+            "taskToolCall": 1
+          },
+          "seconds": 84.2,
+          "log": ".ritma/bench/20261105T145253Z-8b1005f3/1-cursor-read-only/inventory/stream.jsonl",
+          "log_sha256": "ddcc1fcd3193ecdf4918a75dc58538167b67bcb37432d4a4fcf5f984635448f5",
+          "charged_usd": 0
+        },
+        {
+          "id": "roman",
+          "status": "ran",
+          "passed": false,
+          "check_exit": 2,
+          "exit_code": 0,
+          "killed": false,
+          "result_events": 1,
+          "result_subtype": "success",
+          "is_error": false,
+          "turns": null,
+          "cost_usd": null,
+          "tokens": {
+            "input_tokens": 35770,
+            "output_tokens": 2295,
+            "cache_read_input_tokens": 76553,
+            "cache_creation_input_tokens": 0
+          },
+          "session_tokens": {
+            "input_tokens": 35770,
+            "output_tokens": 2295,
+            "cache_read_input_tokens": 76553,
+            "cache_creation_input_tokens": 0
+          },
+          "items": {
+            "readToolCall": 3,
+            "globToolCall": 1,
+            "editToolCall": 2,
+            "shellToolCall": 2,
+            "getMcpToolsToolCall": 1
+          },
+          "seconds": 43.3,
+          "log": ".ritma/bench/20261105T145253Z-8b1005f3/1-cursor-read-only/roman/stream.jsonl",
+          "log_sha256": "921f1c399d0fbaf19b144032f7d0dc5a7df3c696548340d4c71404f2b0e80c9c",
+          "charged_usd": 0
+        }
+      ]
+    }
+  ]
+}

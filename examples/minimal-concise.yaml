@@ -1,0 +1,13 @@
+# A patch on the minimal base: a different prompt and a step budget.
+# Every other component is inherited from minimal unchanged.
+name: concise
+base: minimal
+prompt:
+  system: Answer in at most three sentences.
+  guardrails:
+    - If you do not know, say so.
+  max_chars: 2000
+stop_rule:
+  max_steps: 1
+  max_tokens: 2000
+  done: final_answer

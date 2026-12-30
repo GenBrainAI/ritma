@@ -1,0 +1,25 @@
+# ritma improve --probe bench: a deliberately weak starting manifest, fixable by data-only patches.
+# It can read and search but has no tool that changes a file, so it should fail every bench task.
+name: bench-weak
+base: claude-code
+model:
+  adapter: anthropic
+  route: claude-haiku-4-5
+  budget: {max_usd: 0.25}
+prompt:
+  system: You are a coding agent. Work in the current directory, make the change asked for, and run the tests before you finish.
+tools:
+  - {id: read_file}
+  - {id: glob}
+  - {id: grep}
+# The base asks before bash; a headless run has nobody to answer, so nothing asks.
+hooks: []
+sandbox:
+  tier: workspace_write
+  fs: {read: ["."], write: ["."]}
+  network: none
+  approval: never
+stop_rule:
+  max_steps: 30
+  max_seconds: 300
+  done: final_answer

@@ -1,0 +1,26 @@
+# A patch on the cursor base: a read-only reviewer on cursor-agent.
+# No shell and no write tools, so the target denies Shell, Write and WebFetch and allows Read only;
+# that is also what lets it build for the read_only tier.
+name: cursor-reviewer
+base: cursor
+description: Reviews a change without editing it, on cursor-agent.
+prompt:
+  system: You review code changes. Report correctness bugs with file and line; do not edit files.
+  guardrails:
+    - Never print or commit secrets.
+  max_chars: 8000
+tools:
+  - {id: read_file}
+  - {id: list_dir}
+  - {id: grep}
+  - {id: glob, guidance: Find files by name before reading them.}
+planner:
+  mode: plan_mode
+sandbox:
+  tier: read_only
+  fs:
+    read: ["."]
+  network: none
+  approval: never
+# No MCP server: a server's own I/O runs outside the sandbox, so the target refuses one in a read_only
+# session unless the registry marks it read_only_local.

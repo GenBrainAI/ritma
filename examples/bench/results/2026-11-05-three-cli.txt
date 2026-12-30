@@ -1,0 +1,76 @@
+# ritma bench: three CLIs, capable vs known-negative, one code version
+# Recorded 2026-11-05, before the first public version, on examples/bench/tasks.yaml (5 tasks).
+
+Version: before the first public version
+
+== claude-code ==
+task      | bench-capable               | bench-no-tools             
+          | pass  turns     cost    sec | pass  turns     cost    sec
+---------------------------------------------------------------------
+median    | PASS      7  $0.0315   23.0 | FAIL      1  $0.0171   24.7
+slugify   | PASS      7  $0.0299   21.6 | FAIL      1  $0.0121   17.5
+duration  | PASS      6  $0.0227   15.7 | FAIL      1  $0.0166   25.3
+inventory | PASS      8  $0.0334   23.0 | FAIL      1  $0.0115   19.2
+roman     | PASS      6  $0.0242   16.6 | FAIL      1  $0.0160   23.5
+---------------------------------------------------------------------
+total     | 5/5          $0.1417   99.9 | 0/5          $0.0734  110.2
+model calls: 10  spent: $0.2150  logs: .ritma/bench/20261105T152208Z-0fc3d8aa
+
+  bench-capable (claude-haiku-4-5): 5/5, tokens {"input_tokens": 242, "cache_creation_input_tokens": 25533, "cache_read_input_tokens": 408773, "output_tokens": 9897}
+  bench-no-tools (claude-haiku-4-5): 0/5, tokens {"input_tokens": 3108, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens": 14054}
+  replay.json written for 10/10 runs; bench-replay matched 10/10
+
+== codex ==
+task      | codex-capable               | codex-read-only            
+          | pass  turns     cost    sec | pass  turns     cost    sec
+---------------------------------------------------------------------
+median    | PASS      -        -   20.4 | FAIL      -        -   18.5
+slugify   | PASS      -        -   30.0 | FAIL      -        -   17.2
+duration  | PASS      -        -   16.4 | FAIL      -        -   20.7
+inventory | PASS      -        -   22.7 | FAIL      -        -   21.2
+roman     | PASS      -        -   25.9 | FAIL      -        -   25.5
+---------------------------------------------------------------------
+total     | 5/5          $0.0000  115.4 | 0/5          $0.0000  103.1
+model calls: 10  spent: $0.0000  logs: .ritma/bench/20261105T152541Z-d1507ae2
+
+  codex-capable (gpt-5.6-luna): 5/5, tokens {"input_tokens": 223523, "cached_input_tokens": 149632, "cache_write_input_tokens": 0, "output_tokens": 3556, "reasoning_output_tokens": 363}
+  codex-read-only (gpt-5.6-luna): 0/5, tokens {"input_tokens": 227452, "cached_input_tokens": 186624, "cache_write_input_tokens": 0, "output_tokens": 3645, "reasoning_output_tokens": 500}
+  replay.json written for 10/10 runs; bench-replay matched 10/10
+
+== cursor ==
+task      | cursor-capable              | cursor-read-only           
+          | pass  turns     cost    sec | pass  turns     cost    sec
+---------------------------------------------------------------------
+median    | PASS      -        -   21.5 | FAIL      -        -   67.6
+slugify   | PASS      -        -   22.9 | FAIL      -        -   28.7
+duration  | PASS      -        -   16.7 | FAIL      -        -   38.1
+inventory | PASS      -        -   26.7 | FAIL      -        -   30.9
+roman     | PASS      -        -   25.9 | FAIL      -        -   27.2
+---------------------------------------------------------------------
+total     | 5/5          $0.0000  113.7 | 0/5          $0.0000  192.5
+model calls: 10  spent: $0.0000  logs: .ritma/bench/20261105T152921Z-ca7dad6e
+
+  cursor-capable (gemini-3.7-flash-low): 5/5, tokens {"input_tokens": 128963, "output_tokens": 3302, "cache_read_input_tokens": 203749, "cache_creation_input_tokens": 0}
+  cursor-read-only (gemini-3.7-flash-low): 0/5, tokens {"input_tokens": 206451, "output_tokens": 7864, "cache_read_input_tokens": 447244, "cache_creation_input_tokens": 0}
+  replay.json written for 10/10 runs; bench-replay matched 10/10
+
+Commands (from the repository root):
+  ritma bench examples/bench/capable.yaml examples/bench/broken.yaml --tasks examples/bench/tasks.yaml --max-total-usd 3
+  ritma bench examples/bench/codex-capable.yaml examples/bench/codex-broken.yaml --target codex --tasks examples/bench/tasks.yaml
+  ritma bench examples/bench/cursor-capable.yaml examples/bench/cursor-broken.yaml --target cursor --tasks examples/bench/tasks.yaml
+CLIs: Claude Code 2.1.318 (claude-haiku-4-5), Codex CLI 0.160.0 (gpt-5.6-luna, low; ChatGPT login),
+cursor-agent 2026.09.26-dd393fe (gemini-3.7-flash-low; team login). 300 s kill timer per run, 30 runs.
+
+Notes, read from the logs (kept under the git-ignored .ritma/bench/, not committed):
+- Each negative is what its target can enforce: claude-code `tools: []`; codex the read_only sandbox (Codex
+  always keeps its shell and apply_patch, so the codex target refuses `tools: []`); cursor only the reading
+  tools, so Write(**) and Shell(*) are denied. In every negative run the workspace equals its fixture
+  afterwards (0/5 changed for each CLI). Codex read-only made no file_change item. Cursor read-only
+  returned writePermissionDenied for all 14 edits and permissionDenied for all 10 shell calls; one run spawned
+  Cursor's subagent, which no permission gates and which ran under the same permissions.
+- Only Claude Code reports dollars: $0.2150 spent. Codex and cursor-agent report tokens and no cost (plan
+  logins), so their cost reads $0.0000 and their turns "-". Token keys differ per CLI and are not comparable as
+  a total: Codex counts cached input inside input_tokens; Cursor and Claude Code report cache reads separately.
+- Every run wrote replay.json, and `ritma bench-replay` matched all 30. Claude Code replays per model message,
+  cursor per model_call_id, and codex per item, because its log marks no model-call boundary. Each run names
+  what its log hides (README, "Replay a bench run").

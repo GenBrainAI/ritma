@@ -1,0 +1,23 @@
+# ritma bench known-negative: bench-capable with `tools: []`. It should score lower.
+# Omitted components (subagents, planner, ...) are inherited from the base; with no session tools the
+# inherited explorer is listed under not_compiled, so there is no Agent tool either.
+name: bench-no-tools
+base: claude-code
+model:
+  adapter: anthropic
+  route: claude-haiku-4-5
+  budget: {max_usd: 0.5}
+prompt:
+  system: You are a coding agent. Work in the current directory, make the change asked for, and run the tests before you finish.
+# The base asks before bash; a headless run has nobody to answer, so nothing asks.
+hooks: []
+tools: []
+sandbox:
+  tier: workspace_write
+  fs: {read: ["."], write: ["."]}
+  network: none
+  approval: never
+stop_rule:
+  max_steps: 30
+  max_seconds: 300
+  done: final_answer

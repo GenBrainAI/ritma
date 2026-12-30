@@ -1,0 +1,29 @@
+# A patch on the codex base: a read-only reviewer on Codex CLI.
+# Codex always offers its shell and apply_patch, so the reviewer keeps bash and drops the write tools;
+# the read_only sandbox is what stops apply_patch and the shell from changing files.
+name: codex-reviewer
+base: codex
+description: Reviews a change without editing it, on Codex CLI.
+model:
+  adapter: openai
+  route: gpt-5.6-luna
+  effort: high
+prompt:
+  system: You review code changes. Report correctness bugs with file and line; do not edit files.
+  guardrails:
+    - Never print or commit secrets.
+  max_chars: 8000
+tools:
+  - {id: read_file}
+  - {id: list_dir}
+  - {id: grep}
+  - {id: glob, guidance: Find files by name before reading them.}
+  - {id: bash, guidance: "Read-only commands only, such as git diff and rg."}
+sandbox:
+  tier: read_only
+  fs:
+    read: ["."]
+  network: none
+  approval: never
+# No MCP server: a server's own I/O runs outside the sandbox, so the target refuses one in a read_only
+# session unless the registry marks it read_only_local.

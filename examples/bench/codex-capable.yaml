@@ -1,0 +1,14 @@
+# ritma bench --target codex: a capable patch on the codex base, on the cheapest Codex model listed by
+# Codex CLI 0.160 (gpt-5.6-luna, "Older fast and efficient model"), low effort.
+# Codex has no budget or turn flag, so stop_rule.max_seconds (the runner's kill timer) bounds each run.
+name: codex-capable
+base: codex
+model:
+  adapter: openai
+  route: gpt-5.6-luna
+  effort: low
+prompt:
+  system: You are a coding agent. Work in the current directory, make the change asked for, and run the tests before you finish.
+stop_rule:
+  max_seconds: 300
+  done: final_answer

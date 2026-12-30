@@ -1,0 +1,34 @@
+{
+  "source": "ritma bench, examples/bench/capable.yaml on task median, 2026-11-05 (stream-json init event and argv)",
+  "claude_code_version": "2.1.318",
+  "argv_tools": [
+    "Read",
+    "Write",
+    "NotebookEdit",
+    "Edit",
+    "MultiEdit",
+    "LS",
+    "Glob",
+    "Grep",
+    "Bash",
+    "WebFetch",
+    "TodoWrite",
+    "TaskCreate",
+    "TaskUpdate",
+    "TaskList",
+    "Agent"
+  ],
+  "init_tools": [
+    "Task",
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "NotebookEdit",
+    "Read",
+    "TaskCreate",
+    "TaskList",
+    "TaskUpdate",
+    "Write"
+  ]
+}

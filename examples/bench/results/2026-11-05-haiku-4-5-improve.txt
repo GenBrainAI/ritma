@@ -1,0 +1,38 @@
+ritma improve --probe bench on haiku-4-5, Claude Code 2.1.318, 2026-11-05.
+
+  ritma improve weak.yaml --probe bench --tasks examples/bench/tasks.yaml \
+    --proposals examples/bench/proposals --max-total-usd 3.5
+
+Input: examples/bench/weak.yaml (Read, Glob, Grep only; $0.25 per run). Probes, 5 tasks each:
+
+probe                  pass  charged
+input                  0/5   $0.6521  (slugify killed at 300 s, no result event: charged its $0.25 budget)
+add-bash.yaml          5/5   $0.1260  -> composed
+add-edit-tools.yaml    5/5   $0.1331  -> dropped: adds no task to the composed patch
+insist-on-tests.yaml   0/5   $0.2591  -> rejected: gains no task
+more-steps.yaml        0/5   $0.3257  -> rejected: gains no task
+total: 25 model calls, spent $1.4961 (upper bound). Composing the lone first patch reused its probe.
+
+Returned patch: tools: [read_file, glob, grep, bash]  (score 0.000 -> 1.000). add-bash is composed
+before add-edit-tools only because the tie on gains (5 each) is broken by id; both replace `tools`
+whole, so the second adds nothing.
+
+Independent check (a second sample), after improve-accept on a copy of weak.yaml:
+
+task      | bench-weak                  | bench-weak-patched
+          | pass  turns     cost    sec | pass  turns     cost    sec
+---------------------------------------------------------------------
+median    | FAIL     11  $0.0717   77.0 | PASS     10  $0.0306   25.7
+slugify   | FAIL     19  $0.0879  105.1 | PASS      7  $0.0222   18.7
+duration  | FAIL      9  $0.0680   77.7 | PASS      6  $0.0170   12.8
+inventory | FAIL     16  $0.0799  101.2 | PASS      7  $0.0207   16.8
+roman     | FAIL     12  $0.0976   95.1 | PASS      7  $0.0234   18.7
+---------------------------------------------------------------------
+total     | 0/5          $0.4051  456.1 | 5/5          $0.1138   92.7
+model calls: 10  spent: $0.5189
+
+Notes:
+- The weak manifest is also the expensive one: with no way to change a file, Haiku reads and searches
+  for 9-19 turns before giving up. The patched one passes in about a quarter of the cost and a fifth of the time.
+- The prompt-only and step-limit proposals are the known-negatives: neither can give a tool, and both
+  scored 0/5 at full price.

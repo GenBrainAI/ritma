@@ -1,0 +1,81 @@
+# The vetted registry. A manifest may name only the ids listed here.
+# Adding an entry is a reviewed change to this file; entries are data, never code.
+
+bases:
+  claude-code:
+    file: bases/claude-code.yaml
+    description: A coding agent loop in the shape of Claude Code (shell, files, search, todo planner).
+  minimal:
+    file: bases/minimal.yaml
+    description: The smallest loop that answers a prompt; no tools, no memory.
+  # A third-party base: its upstream is pinned here (package data, never the user manifest) and must
+  # equal ritma/source.py's verified pin. Resolve-only until its reviewed build target exists.
+  deepseek-harness:
+    file: bases/deepseek-harness.yaml
+    description: DeepSeek's headless agent loop (deepseek-ai/deepseek-harness), pinned; not runnable yet.
+    source:
+      repo: deepseek-ai/deepseek-harness
+      commit: 687f282e8625c6b8d11ff58211a90524be2e4317
+      archive_sha256: 157903b22c2881d3678d846755afe957a48df834e747deda805a1195ce25a146
+      license: MIT
+  codex:
+    file: bases/codex.yaml
+    description: A coding agent in the shape of OpenAI's Codex CLI (shell, apply_patch), on an OpenAI model.
+  cursor:
+    file: bases/cursor.yaml
+    description: A coding agent in the shape of Cursor's CLI (cursor-agent), on a model Cursor routes.
+
+adapters:
+  anthropic:
+    description: Claude models through the Anthropic Messages API.
+  openai-compatible:
+    description: Any endpoint that speaks the OpenAI chat completions API.
+  deepseek:
+    description: DeepSeek models through the DeepSeek API.
+  openai:
+    description: OpenAI models through the Codex CLI (OpenAI Responses API).
+  cursor:
+    description: Any model Cursor's API routes, through cursor-agent (`cursor-agent models` lists the ids).
+
+# Each tool and MCP server also says how the claude-code adapter exposes it (`ritma build`):
+# `claude_code` lists the Claude Code tool names one registry tool stands for, checked against the
+# init event of a recorded run (tests/data/claude-code-2.1.318-init.json). Claude Code 2.1.318 has no
+# LS or MultiEdit and offers TaskCreate/TaskUpdate/TaskList instead of TodoWrite. WebFetch is a
+# built-in name it did not offer in that run (not in its init tool list); web_fetch keeps it.
+# `codex` lists the Codex CLI tools one registry tool is served by (`ritma build --base codex`), checked
+# against Codex 0.160.0 in code mode (docs/codex-target.md): the reading tools have no dedicated Codex
+# tool and run through its shell, exec_command; todo has none (Codex 0.160 offers no plan tool).
+# `cursor` lists the cursor-agent permission tokens (`permissions.allow`/`deny` in cli-config.json) that gate
+# one registry tool, checked against cursor-agent 2026.09.26 (docs/cursor-target.md): one Read permission gates
+# reading, grep and glob, one Write permission gates file edits; Cursor's todo tool has no permission.
+tools:
+  read_file: {description: Read a file inside the sandbox scope., claude_code: [Read], codex: [exec_command], cursor: ["Read(**)"]}
+  write_file: {description: Write a file inside the sandbox scope., claude_code: [Write, NotebookEdit], codex: [apply_patch], cursor: ["Write(**)"]}
+  edit_file: {description: Replace an exact string in a file., claude_code: [Edit, NotebookEdit], codex: [apply_patch], cursor: ["Write(**)"]}
+  list_dir: {description: List a directory., claude_code: [Glob], codex: [exec_command], cursor: ["Read(**)"]}
+  grep: {description: Search file contents with a regular expression., claude_code: [Grep], codex: [exec_command], cursor: ["Read(**)"]}
+  glob: {description: Find files by name pattern., claude_code: [Glob], codex: [exec_command], cursor: ["Read(**)"]}
+  bash: {description: Run a shell command inside the sandbox., claude_code: [Bash], codex: [exec_command, write_stdin], cursor: ["Shell(*)"]}
+  web_fetch: {description: Fetch a URL allowed by the sandbox network policy., claude_code: [WebFetch], codex: [web_search], cursor: ["WebFetch(*)"]}
+  todo: {description: Keep a task list for the planner., claude_code: [TaskCreate, TaskUpdate, TaskList], codex: [], cursor: []}
+
+# `claude_code` is the server's entry in a Claude Code MCP config (vetted launch data, not user code);
+# `codex` is its `[mcp_servers.<id>]` table in a Codex config.toml (keys checked with --strict-config);
+# `cursor` is its entry under `mcpServers` in a workspace .cursor/mcp.json.
+# `read_only_local: true` would mark a server that only reads and runs locally; only such a server may join a
+# read_only or network-none codex or cursor session (its I/O is outside the CLI's sandbox). None is marked.
+mcp_servers:
+  github:
+    description: GitHub issues, pull requests and files.
+    claude_code: {type: http, url: "https://api.githubcopilot.com/mcp/"}
+    codex: {url: "https://api.githubcopilot.com/mcp/"}
+    cursor: {url: "https://api.githubcopilot.com/mcp/"}
+  filesystem:
+    description: Files under a declared root.
+    claude_code: {type: stdio, command: npx, args: ["-y", "@modelcontextprotocol/server-filesystem", "."]}
+    codex: {command: npx, args: ["-y", "@modelcontextprotocol/server-filesystem", "."]}
+    cursor: {command: npx, args: ["-y", "@modelcontextprotocol/server-filesystem", "."]}
+
+skills:
+  code-review: {description: Review a diff for correctness.}
+  write-tests: {description: Add tests for a change.}

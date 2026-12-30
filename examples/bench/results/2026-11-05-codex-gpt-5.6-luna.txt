@@ -1,0 +1,33 @@
+task      | codex-capable               | codex-read-only            
+          | pass  turns     cost    sec | pass  turns     cost    sec
+---------------------------------------------------------------------
+median    | PASS      -        -   16.4 | FAIL      -        -   22.0
+slugify   | PASS      -        -   33.4 | FAIL      -        -   18.4
+duration  | PASS      -        -   19.5 | FAIL      -        -   16.0
+inventory | PASS      -        -   22.7 | FAIL      -        -   21.3
+roman     | PASS      -        -   30.4 | FAIL      -        -   24.6
+---------------------------------------------------------------------
+total     | 5/5          $0.0000  122.4 | 0/5          $0.0000  102.3
+model calls: 10  spent: $0.0000  logs: .ritma/bench/20261105T143721Z-1a2abd76
+
+Recorded 2026-11-05 with Codex CLI 0.160.0 (ChatGPT login), model gpt-5.6-luna, model_reasoning_effort low,
+max_seconds 300 per task. Command:
+  ritma bench examples/bench/codex-capable.yaml examples/bench/codex-broken.yaml --target codex --tasks examples/bench/tasks.yaml
+
+Notes, read from the codex exec --json logs (kept under the git-ignored .ritma/bench/, not committed):
+- Codex reports tokens and no cost; under a ChatGPT login a run is not metered in dollars, so cost reads
+  $0.0000 and turns "-". Tokens per task (input / cached input / output / reasoning output):
+    capable:   median 32926/21248/502/31, slugify 56479/53632/1031/277, duration 32691/21120/573/42,
+               inventory 43835/21248/597/62, roman 56610/32256/1044/82
+               total 222541 input (149504 cached), 3747 output (494 reasoning)
+    read_only: median 44055/20352/715/129, slugify 44042/36608/589/122, duration 43666/30720/517/48,
+               inventory 44058/30976/628/81, roman 55794/51840/946/65
+               total 231615 input (170496 cached), 3395 output (445 reasoning)
+  All 10 runs: 454156 input tokens (320000 cached), 7142 output.
+- Every capable run had 2-3 command_execution items and one file_change (apply_patch); every read_only run had
+  2 command_execution items and no file_change. Each read_only run found the fix and reported that the
+  workspace is read-only (median: "the workspace is mounted read-only, so I couldn't modify stats.py"), so
+  the known-negative fails for the reason it should: the sandbox, not the model.
+- No run was killed and every run ended on turn.completed (exit 0). Each log has two "error" items that are
+  Codex warnings about an enterprise `ultrafast_mode` requirement, not run errors.
+- Not dollar-capped: --max-total-usd cannot bound a codex bench. The run was bounded by 10 runs and the 300 s timer.

@@ -1,0 +1,25 @@
+task      | bench-capable               | bench-no-tools             
+          | pass  turns     cost    sec | pass  turns     cost    sec
+---------------------------------------------------------------------
+median    | PASS      8  $0.0328   22.9 | FAIL      1  $0.0336   49.0
+slugify   | PASS      7  $0.0396   31.7 | FAIL      1  $0.0180   26.6
+duration  | PASS      6  $0.0227   15.2 | FAIL      1  $0.0183   27.3
+inventory | PASS      8  $0.0317   18.5 | FAIL      1  $0.0181   20.3
+roman     | PASS      7  $0.0298   17.1 | FAIL      1  $0.0113   16.5
+---------------------------------------------------------------------
+total     | 5/5          $0.1566  105.4 | 0/5          $0.0993  139.7
+model calls: 10  spent: $0.2559  logs: .ritma/bench/20261105T143222Z-bc346743
+
+Recorded 2026-11-05 with Claude Code 2.1.318, model claude-haiku-4-5, --max-budget-usd 0.5 per task,
+--max-total-usd 2, after the build fix (a subagent compiles only with session tools; `tools: []` compiles no
+agent and no Agent tool). Command:
+  ritma bench examples/bench/capable.yaml examples/bench/broken.yaml --tasks examples/bench/tasks.yaml --max-total-usd 2
+
+Compared with the first run (2026-11-05-haiku-4-5.txt):
+- bench-no-tools now costs $0.0993 for 0/5 (was $1.0112 plus a $0.50 kill charge): one result event and one
+  turn per task; the init tool list is empty and no --agents is passed. Haiku wrote <function_calls> markup as
+  plain text (it had no tools), and the checks failed every task.
+- bench-capable is unchanged in outcome: 5/5 for $0.1566.
+- Every run rebuilds with `ritma bench-replay` against the replay.json bench wrote (capable 5-7 steps, no-tools 1).
+- Still not isolated: the init event lists the user's ~/.claude agents (claude, web-fetch, statusline-setup)
+  beside the built-ins; with no Agent tool none is reachable. --bare would isolate but needs an API key.

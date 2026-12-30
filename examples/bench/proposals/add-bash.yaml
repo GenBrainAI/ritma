@@ -1,0 +1,6 @@
+# Adds only the shell: an agent can still change a file through it.
+tools:
+  - {id: read_file}
+  - {id: glob}
+  - {id: grep}
+  - {id: bash}

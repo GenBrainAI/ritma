@@ -1,0 +1,62 @@
+# Base harness: a coding agent in the shape of Claude Code. Every component is declared.
+name: claude-code
+description: Coding agent with shell, files and search, a todo planner and approval for writes.
+model:
+  adapter: anthropic
+  route: claude-opus-5-5
+  effort: high
+  budget: {max_tokens: 2000000}
+tools:
+  - {id: read_file}
+  - {id: write_file}
+  - {id: edit_file}
+  - {id: list_dir}
+  - {id: grep}
+  - {id: glob}
+  - {id: bash, guidance: Prefer the file tools over shell commands when one fits.}
+  - {id: web_fetch}
+  - {id: todo}
+bootstrap:
+  tools: [read_file, list_dir, grep, glob, todo]
+  promote: on_first_tool_call
+prompt:
+  system: You are a coding agent. Work in the repository you are given and verify changes before reporting.
+  guardrails:
+    - Never print or commit secrets.
+    - Ask before an action that is hard to reverse.
+  max_chars: 20000
+context_policy:
+  compaction: summarize
+  compact_at: 0.8
+  spill: {threshold_chars: 30000}
+  prune: oldest_tool_results
+memory:
+  long_term: facts_file
+  session: local
+  retrieval: keyword
+skills: []
+planner:
+  mode: todo
+subagents:
+  - name: explorer
+    provider: fresh
+    description: Read-only search across many files.
+    prompt: Search the repository without changing it and report the relevant files, lines and findings.
+    tools: [read_file, list_dir, grep, glob]
+# Unconfined: Claude Code enforces no sandbox on every tool, so the base declares only what claude -p runs
+# with. A patch may still declare tier, fs and network limits; the config lists them as not compiled.
+sandbox:
+  tier: full
+  network: open
+  approval: on_request
+hooks:
+  - {on: pre_tool, tool: bash, action: ask, reason: Shell commands need approval.}
+  - {on: post_tool, tool: "*", action: log}
+stop_rule:
+  max_steps: 200
+  max_seconds: 3600
+  done: final_answer
+  repeat_call_limit: 3
+evaluator:
+  tasks: evals/coding.yaml
+  judge: model
